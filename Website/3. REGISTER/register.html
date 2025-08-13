@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - NoteHub GH</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url('assets/Signup Background.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      backdrop-filter: blur(20px);
+      background-color: rgba(63, 60, 60, 0.1);
+      border: 1px solid rgba(243, 243, 243, 0.2);
+      padding: 40px 30px;
+      border-radius: 30px;
+      text-align: center;
+      color: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1rem;
+    }
+
+    input::placeholder {
+      color: #cccccc;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border-radius: 30px;
+      background: rgba(63, 81, 181, 0.9);
+      color: white;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: rgba(92, 107, 192, 1);
+      transform: scale(1.03);
+    }
+
+    .link {
+      margin-top: 15px;
+      display: block;
+      font-size: 0.9rem;
+      color: #bbbbbb;
+      text-decoration: none;
+    }
+
+    .link:hover {
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Create Your NoteHub GH Account</h2>
+    <form id="registerForm">
+      <input type="text" id="fullname" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="repeat-password" placeholder="Repeat Password" required>
+      <button type="submit" class="btn">Register</button>
+    </form>
+    <a href="../2. LOGIN/Login.html" class="link">Already have an account? Login</a>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBlvJYAwA--DZ8DdZKaZ0clsvkV2ZwM_90",
+      authDomain: "notehub-gh.firebaseapp.com",
+      projectId: "notehub-gh",
+      storageBucket: "notehub-gh.firebasestorage.app",
+      messagingSenderId: "692636409940",
+      appId: "1:692636409940:web:4efadde4dd8cd06c89cdc1",
+      measurementId: "G-1PL3PSP2KZ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const form = document.getElementById("registerForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const repeatPassword = document.getElementById("repeat-password").value;
+
+      if (password !== repeatPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        alert("Account created successfully!");
+        window.location.href = "../4. DASHBOARD/Dashboard.html"; // Redirect to dashboard
+      } catch (error) {
+        alert("Error: " + error.message);
+      }
+    });
+  </script>
+</body>
+</html>
